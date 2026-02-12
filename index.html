@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>RATHI 💖 My Valentine</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;500;700&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    font-family: 'Poppins', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle at top, #ffd6e0, #ffc2d1, #ffb3c6);
+    transition: 1s;
+}
+
+.card {
+    background: rgba(255,255,255,0.4);
+    backdrop-filter: blur(20px);
+    padding: 40px;
+    border-radius: 30px;
+    text-align: center;
+    width: 380px;
+    box-shadow: 0 20px 40px rgba(255, 105, 180, 0.3);
+    transition: 0.5s;
+    z-index: 10;
+}
+
+h1 {
+    font-family: 'Pacifico', cursive;
+    font-size: 42px;
+    color: #ff2e63;
+}
+
+.subtitle {
+    font-size: 15px;
+    margin-bottom: 15px;
+}
+
+img {
+    width: 230px;
+    height: 230px;
+    border-radius: 20px;
+    object-fit: cover;
+    box-shadow: 0 10px 25px rgba(255, 0, 100, 0.4);
+}
+
+button {
+    padding: 12px 25px;
+    font-size: 18px;
+    margin: 15px 10px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#yesBtn {
+    background: linear-gradient(to right, #ff4d6d, #ff758f);
+    color: white;
+}
+
+#noBtn {
+    background: #666;
+    color: white;
+}
+
+#extraText {
+    margin-top: 10px;
+    font-size: 16px;
+}
+
+/* Rain */
+.raindrop {
+    position: absolute;
+    width: 2px;
+    height: 15px;
+    background: lightblue;
+    animation: rain linear infinite;
+}
+
+@keyframes rain {
+    from { transform: translateY(-100px); }
+    to { transform: translateY(100vh); }
+}
+
+/* Thunder flash */
+.flash {
+    position: fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:white;
+    opacity:0;
+    pointer-events:none;
+}
+
+/* Hearts */
+.heart {
+    position: absolute;
+    animation: floatUp 5s linear infinite;
+    z-index: 1;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(100vh); opacity: 1; }
+    100% { transform: translateY(-10vh); opacity: 0; }
+}
+
+/* Gift Section Styling */
+.gift-screen {
+    display: none;
+    text-align: center;
+    z-index: 20;
+}
+
+.gift-container {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.gift-btn {
+    background: #fff;
+    border: 2px solid #ff4d6d;
+    color: #ff4d6d;
+    font-weight: bold;
+    padding: 20px;
+    border-radius: 15px;
+}
+
+.letter-box {
+    display: none;
+    background: #fdf5e6;
+    padding: 40px;
+    border-radius: 5px;
+    max-width: 500px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.2);
+    font-family: 'Dancing Script', cursive;
+    font-size: 22px;
+    line-height: 1.6;
+    color: #4a3728;
+    border: 2px solid #d4b08c;
+    position: relative;
+    margin: 20px auto;
+}
+
+.back-btn {
+    background: #ff4d6d;
+    color: white;
+    margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="flash" id="flash"></div>
+
+<div class="card" id="card">
+    <h1>RATHI 💖</h1>
+    <div class="subtitle" id="subtitle">
+        Will you be my forever love? 🥺💕
+    </div>
+
+    <img id="gifImage" src="https://media.giphy.com/media/JIX9t2j0ZTN9S/giphy.gif">
+
+    <div>
+        <button id="yesBtn">Yes 💕</button>
+        <button id="noBtn">No 😢</button>
+    </div>
+
+    <div id="extraText"></div>
+</div>
+
+<div id="giftSection" class="gift-screen">
+    <h1 id="celebrationTitle">MY AMMULU 💖</h1>
+    <h2 id="celebrationSub">RATHI YOU SAID YESSS 😭💕💍</h2>
+    <div id="yesGifs">
+        <img src="https://media.giphy.com/media/26BRv0ThflsHCqDrG/giphy.gif" width="200">
+        <img src="https://media.giphy.com/media/l0HlBO7eyXzSZkJri/giphy.gif" width="200">
+    </div>
+    <br>
+    <button id="getGiftBtn" style="background:gold; color:#444; font-weight:bold;">🎁 Get Gift</button>
+
+    <div id="giftSelection" style="display:none;">
+        <h3>Choose Your Surprise ✨</h3>
+        <div class="gift-container">
+            <button class="gift-btn" onclick="showGift(1)">🎁 Gift 1</button>
+            <button class="gift-btn" onclick="showGift(2)">🎁 Gift 2</button>
+            <button class="gift-btn" onclick="showGift(3)">🎁 Gift 3</button>
+        </div>
+    </div>
+
+   <div id="giftContent1" class="letter-box">
+        <div class="letter-content">
+            <p>Dear Rathi,</p>
+            <p>
+                I was just thinking about how much has changed since you came into my life. Honestly, you’ve changed everything for the better, and I feel so incredibly blessed to have you.
+            </p>
+            <p>
+                I love waking up knowing I’ll see you or talk to you—it’s the best part of my day. You’re my world and my biggest inspiration, especially on the days when I feel low. Thank you for always being the shoulder I can lean on. 
+            </p>
+            <p>
+                I promise I’m going to work hard and win the world for you one day, and I know that day isn't too far away. 
+            </p>
+            <p>With love, <br> Forever yours ❤️</p>
+        </div>
+        <button class="back-btn" onclick="backToGifts()">⬅ Back</button>
+    </div>
+<div id="giftContent2" class="letter-box">
+    <h3 style="text-align:center; color:#ff4d6d; font-family: 'Poppins';">neengal ketavai🎶</h3>
+    
+    <div class="song-item">
+        <span class="song-name">intha patta mattam anniku naan padulana!?</span>
+        <button class="play-btn" onclick="playSong('5YQeiNsDU9o')">▶ Play</button>
+    </div>
+
+    <div id="playerContainer" style="display:none; margin-top: 20px; border-radius: 15px; overflow: hidden;">
+        <iframe 
+            id="musicPlayer" 
+            width="100%" 
+            height="200" 
+            src="" 
+            frameborder="0" 
+            allow="autoplay; encrypted-media" 
+            allowfullscreen>
+        </iframe>
+    </div>
+
+    <button class="back-btn" onclick="backToGifts()">⬅ Back</button>
+</div>
+
+
+<div id="giftContent3" class="letter-box" style="text-align: center; min-height: 400px;">
+    <h3 style="color:#ff4d6d; font-family: 'Poppins';">You Have Entered The Love Calculator Zone 💗  </h3>
+    <p style="font-size: 13px; color: #888;">Enter our names to check our destiny...(pls enter our names only 😭🥺)</p>
+    
+    <div id="scannerForm">
+        <input type="text" id="name1" placeholder="Your Name" style="width: 80%; padding: 12px; margin: 10px 0; border-radius: 10px; border: 1.5px solid #ddd; text-align: center; outline: none; transition: 0.3s;">
+        <br>
+        <div style="font-size: 20px; color: #ff4d6d; margin: 5px 0;">+</div>
+        <input type="text" id="name2" placeholder="His Name" style="width: 80%; padding: 12px; margin: 10px 0; border-radius: 10px; border: 1.5px solid #ddd; text-align: center; outline: none;">
+        <br>
+        <button onclick="startScanning()" style="background: #ff4d6d; color: white; margin-top: 15px; width: 85%;">Analyze Love ❤️</button>
+    </div>
+
+    <div id="scanLoading" style="display:none; margin: 20px 0;">
+        <div style="width: 100%; height: 10px; background: #eee; border-radius: 5px; overflow: hidden;">
+            <div id="scanBar" style="width: 0%; height: 100%; background: #ff4d6d; transition: 2s;"></div>
+        </div>
+        <p style="font-size: 12px; margin-top: 10px;" id="scanStatus">Reading heartbeats...</p>
+    </div>
+
+    <div id="scanResult" style="display:none; animation: fadeInUp 0.5s ease;">
+        <div style="font-size: 50px; margin-bottom: 10px;">♾️%</div>
+        <h4 id="matchNames" style="color: #ff2e63; font-family: 'Dancing Script'; font-size: 26px;"></h4>
+        <p style="font-size: 14px; line-height: 1.5;">
+            The universe has calculated that this bond is a mathematical certainty. There is no end to this equation.
+        </p>
+        <div style="margin-top: 15px; border: 2px solid #ff4d6d; padding: 10px; border-radius: 10px; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: #ff4d6d; font-weight: bold;">
+            Soulmate Connection Verified ✔️
+        </div>
+    </div>
+
+    <button class="back-btn" onclick="backToGifts()" style="margin-top: 30px;">⬅ Back</button>
+</div>
+</div>
+
+<script>
+function startScanning() {
+    const n1 = document.getElementById("name1").value;
+    const n2 = document.getElementById("name2").value;
+
+    // Validation: Make sure she entered names
+    if (n1.trim() === "" || n2.trim() === "") {
+        alert("Please enter both names to scan! 🥺");
+        return;
+    }
+
+    const form = document.getElementById("scannerForm");
+    const loading = document.getElementById("scanLoading");
+    const bar = document.getElementById("scanBar");
+    const status = document.getElementById("scanStatus");
+    const result = document.getElementById("scanResult");
+    const matchText = document.getElementById("matchNames");
+
+    form.style.display = "none";
+    loading.style.display = "block";
+    
+    // Set the names in the final result dynamically
+    matchText.innerText = n1 + " + " + n2;
+
+    // Animate the bar
+    setTimeout(() => { bar.style.width = "100%"; }, 100);
+
+    // Status updates for aesthetic feel
+    setTimeout(() => { status.innerText = "Analyzing compatibility..."; }, 800);
+    setTimeout(() => { status.innerText = "Synchronizing souls..."; }, 1600);
+
+    // Show result
+    setTimeout(() => {
+        loading.style.display = "none";
+        result.style.display = "block";
+    }, 2800);
+}
+
+// Reset everything when going back
+function backToGifts() {
+    document.getElementById("giftContent1").style.display = "none";
+    document.getElementById("giftContent2").style.display = "none";
+    document.getElementById("giftContent3").style.display = "none";
+    
+    // Reset Form
+    document.getElementById("scannerForm").style.display = "block";
+    document.getElementById("scanLoading").style.display = "none";
+    document.getElementById("scanResult").style.display = "none";
+    document.getElementById("scanBar").style.width = "0%";
+    document.getElementById("name1").value = "";
+    document.getElementById("name2").value = "";
+
+    // Stop music
+    const player = document.getElementById("musicPlayer");
+    if(player) player.src = "";
+    if(document.getElementById("playerContainer")) document.getElementById("playerContainer").style.display = "none";
+
+    document.getElementById("giftSelection").style.display = "block";
+    document.getElementById("celebrationTitle").style.display = "block";
+}
+function playSong(id) {
+    const player = document.getElementById("musicPlayer");
+    const container = document.getElementById("playerContainer");
+    player.src = "https://www.youtube.com/embed/" + id + "?autoplay=1&rel=0";
+    container.style.display = "block"; 
+}
+function backToGifts() {
+    document.getElementById("giftContent1").style.display = "none";
+    document.getElementById("giftContent2").style.display = "none";
+    document.getElementById("giftContent3").style.display = "none";
+    const player = document.getElementById("musicPlayer");
+    player.src = ""; 
+    document.getElementById("playerContainer").style.display = "none";
+    document.getElementById("giftSelection").style.display = "block";
+    document.getElementById("celebrationTitle").style.display = "block";
+}
+let yesSize = 18;
+let noClicked = false;
+let rainInterval;
+let thunderInterval;
+let gifInterval;
+
+const gifImage = document.getElementById("gifImage");
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+const extraText = document.getElementById("extraText");
+const subtitle = document.getElementById("subtitle");
+const flash = document.getElementById("flash");
+const card = document.getElementById("card");
+const giftSection = document.getElementById("giftSection");
+
+/* GIF SETS */
+const happyGifs = [
+"https://media.giphy.com/media/JIX9t2j0ZTN9S/giphy.gif",
+"https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif",
+"https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif"
+];
+
+const sadGifs = [
+"https://media.giphy.com/media/ROF8OQvDmxytW/giphy.gif",
+"https://media.giphy.com/media/OPU6wzx8JrHna/giphy.gif",
+"https://media.giphy.com/media/d2lcHJTG5Tscg/giphy.gif"
+];
+
+let gifIndex = 0;
+gifInterval = setInterval(() => {
+    gifImage.src = noClicked
+        ? sadGifs[gifIndex % sadGifs.length]
+        : happyGifs[gifIndex % happyGifs.length];
+    gifIndex++;
+}, 2500);
+
+const noTexts = [
+"Are you sure? 🥺",
+"Is this really what you want? 💔",
+"I will be good RATHI 😭",
+"Please think again... 💞",
+"Don’t break my heart 💔",
+"I’ll buy you chocolates 🍫",
+"I’ll listen to you always 🥹",
+"Please don’t say no... 😢"
+];
+
+let noIndex = 0;
+
+noBtn.addEventListener("click", () => {
+    noClicked = true;
+    document.body.style.background = "linear-gradient(to bottom, #0f2027, #203a43, #2c5364)";
+    card.style.background = "rgba(0,0,0,0.6)";
+    card.style.color = "white";
+    yesSize += 12;
+    yesBtn.style.fontSize = yesSize + "px";
+    noBtn.innerText = noTexts[noIndex % noTexts.length];
+    noIndex++;
+    subtitle.innerText = "My heart is breaking slowly... 💔🌧️";
+    extraText.innerText = "I promise I'll treat you like a queen 👑";
+    startRain();
+    startThunder();
+});
+
+function startRain(){
+    if(rainInterval) return;
+    rainInterval = setInterval(()=>{
+        let drop = document.createElement("div");
+        drop.className="raindrop";
+        drop.style.left=Math.random()*100+"vw";
+        drop.style.animationDuration=(0.5+Math.random())+"s";
+        document.body.appendChild(drop);
+        setTimeout(()=>drop.remove(),1000);
+    },50);
+}
+
+function startThunder(){
+    if(thunderInterval) return;
+    thunderInterval=setInterval(()=>{
+        flash.style.opacity=0.8;
+        setTimeout(()=>flash.style.opacity=0,100);
+    },4000);
+}
+
+/* YES CLICK */
+yesBtn.addEventListener("click", () => {
+    clearInterval(rainInterval);
+    clearInterval(thunderInterval);
+    clearInterval(gifInterval);
+    document.querySelectorAll(".raindrop").forEach(e=>e.remove());
+    document.body.style.background = "radial-gradient(circle at top, #ffd6e0, #ffc2d1, #ffb3c6)";
+    
+    card.style.display = "none";
+    giftSection.style.display = "block";
+
+    setInterval(()=>{
+        let heart=document.createElement("div");
+        heart.className="heart";
+        heart.innerHTML="💖💗💞💘💝💓✨💕😍🥰";
+        heart.style.left=Math.random()*100+"vw";
+        heart.style.fontSize=(25+Math.random()*30)+"px";
+        document.body.appendChild(heart);
+        setTimeout(()=>heart.remove(),5000);
+    },200);
+});
+
+/* GIFT LOGIC */
+document.getElementById("getGiftBtn").addEventListener("click", function() {
+    this.style.display = "none";
+    document.getElementById("yesGifs").style.display = "none";
+    document.getElementById("celebrationSub").style.display = "none";
+    document.getElementById("giftSelection").style.display = "block";
+});
+
+function showGift(num) {
+    document.getElementById("giftSelection").style.display = "none";
+    document.getElementById("celebrationTitle").style.display = "none";
+    document.getElementById("giftContent" + num).style.display = "block";
+}
+
+function backToGifts() {
+    document.getElementById("giftContent1").style.display = "none";
+    document.getElementById("giftContent2").style.display = "none";
+    document.getElementById("giftContent3").style.display = "none";
+    document.getElementById("giftSelection").style.display = "block";
+    document.getElementById("celebrationTitle").style.display = "block";
+}
+
+</script>
+</body>
+</html>
